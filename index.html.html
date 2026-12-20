@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Malika's Bridal Shower — 25 December</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       ROMANTIC PALETTE & DESIGN TOKENS (IVORY, VELVET RED & BLUSH PINK)
+       ===================================================================== */
+    :root {
+      --bg-ivory: #fffdfc;
+      --bg-blush: #fff3f6;
+      --bg-rose-tint: #fde6ed;
+      --surface-card: rgba(255, 255, 255, 0.88);
+      --velvet-red: #7b112c;
+      --velvet-red-deep: #52091c;
+      --crimson-rose: #b8294c;
+      --blush-pink: #f6b8cb;
+      --soft-pink: #ffdce7;
+      --rose-gold: #c98a7c;
+      --text-ink: #2b0b14;
+      --text-muted: #6e3b49;
+      --border-soft: rgba(184, 41, 76, 0.16);
+      --shadow-romantic: 0 20px 50px rgba(123, 17, 44, 0.12);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-script: 'Great Vibes', cursive;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: radial-gradient(circle at 18% 12%, #ffeaf0 0%, #fffdfc 45%, #fff5f8 100%);
+      color: var(--text-ink);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      line-height: 1.55;
+    }
+
+    /* Full-viewport falling petals & celebration burst canvas */
+    #petal-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Ambient floating romantic light orbs */
+    .ambient-glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(85px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatGlow 10s ease-in-out infinite alternate;
+    }
+    .glow-1 {
+      width: 320px;
+      height: 320px;
+      background: rgba(246, 184, 203, 0.45);
+      top: -80px;
+      left: -80px;
+    }
+    .glow-2 {
+      width: 360px;
+      height: 360px;
+      background: rgba(184, 41, 76, 0.14);
+      bottom: 80px;
+      right: -100px;
+      animation-delay: 2.5s;
+    }
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(18px, 24px) scale(1.12); }
+    }
+
+    /* =====================================================================
+       WAX-SEAL ENVELOPE OPENING INTRO
+       ===================================================================== */
+    #envelope-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: linear-gradient(155deg, #fff8fa 0%, #ffe6ee 52%, #fffdfc 100%);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #envelope-intro.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .envelope-wrap {
+      position: relative;
+      width: min(350px, 88vw);
+      height: 235px;
+      cursor: pointer;
+      perspective: 1100px;
+      animation: gentleBob 3.4s ease-in-out infinite;
+    }
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #8b1533, #5c0b20);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(82, 9, 28, 0.28), inset 0 1px 0 rgba(255, 220, 231, 0.35);
+    }
+
+    .envelope-card-preview {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 18px;
+      bottom: 18px;
+      background: #fffdfc;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(184, 41, 76, 0.2);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+    }
+    .envelope-wrap.is-opening .envelope-card-preview {
+      transform: translateY(-68px);
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 18px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .envelope-pocket::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #fff5f8 0%, #ffdbe6 100%);
+      clip-path: polygon(0 0, 52% 56%, 0 100%);
+      border-right: 1px solid rgba(184, 41, 76, 0.14);
+    }
+    .envelope-pocket::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #fff5f8 0%, #ffdbe6 100%);
+      clip-path: polygon(100% 0, 48% 56%, 100% 100%);
+      border-left: 1px solid rgba(184, 41, 76, 0.14);
+    }
+    .envelope-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #ffe3ec 0%, #f8c5d6 100%);
+      clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 132px;
+      background: linear-gradient(180deg, #9c1839 0%, #730e28 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .envelope-wrap.is-opening .envelope-flap {
+      transform: rotateX(175deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 96px;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #d4385d, #7b112c 72%, #4a0718 100%);
+      box-shadow: 0 10px 24px rgba(74, 7, 24, 0.42), inset 0 2px 4px rgba(255, 225, 234, 0.45), 0 0 0 4px rgba(255, 255, 255, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff6f8;
+      font-family: var(--font-script);
+      font-size: 1.75rem;
+      z-index: 6;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+    .wax-seal::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 225, 234, 0.55);
+    }
+    .envelope-wrap.is-opening .wax-seal {
+      transform: translateX(-50%) scale(0.4);
+      opacity: 0;
+    }
+
+    .intro-cta {
+      margin-top: 28px;
+      text-align: center;
+      z-index: 5;
+    }
+    .intro-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--crimson-rose);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .intro-title {
+      font-family: var(--font-script);
+      font-size: 2.5rem;
+      color: var(--velvet-red);
+      line-height: 1.15;
+    }
+    .open-btn {
+      margin-top: 16px;
+      background: linear-gradient(135deg, var(--velvet-red), var(--crimson-rose));
+      color: #fff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      box-shadow: 0 12px 28px rgba(123, 17, 44, 0.28);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .open-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* =====================================================================
+       MAIN SHELL, HEADER & 5-PAGE NAVIGATION VIEWS
+       ===================================================================== */
+    #app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: 18px 16px 104px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 8px 24px rgba(123, 17, 44, 0.07);
+      margin-bottom: 18px;
+    }
+    .brand-mini {
+      font-family: var(--font-script);
+      font-size: 1.45rem;
+      color: var(--velvet-red);
+      padding-left: 6px;
+    }
+    .mini-music-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #fff0f4, #ffe1ea);
+      color: var(--velvet-red);
+      border: 1px solid rgba(184, 41, 76, 0.22);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mini-music-pill.playing {
+      background: linear-gradient(135deg, var(--velvet-red), var(--crimson-rose));
+      color: #fff;
+    }
+
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+    }
+    .page-view.active {
+      display: block;
+      animation: pageEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes pageEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .luxury-card {
+      background: var(--surface-card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-soft);
+      border-radius: 26px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow-romantic);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .luxury-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 20px;
+      border: 1px solid rgba(201, 138, 124, 0.28);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--crimson-rose);
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .hero-script {
+      font-family: var(--font-script);
+      font-size: clamp(3rem, 13vw, 4.1rem);
+      color: var(--velvet-red);
+      text-align: center;
+      line-height: 1.05;
+      text-shadow: 0 6px 24px rgba(184, 41, 76, 0.14);
+    }
+    .hero-sub {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    .rose-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 16px 0;
+      color: var(--crimson-rose);
+      font-size: 0.9rem;
+    }
+    .rose-divider::before,
+    .rose-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, rgba(184, 41, 76, 0.35), transparent);
+    }
+
+    .hero-quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.18rem;
+      text-align: center;
+      color: var(--text-ink);
+      margin-bottom: 18px;
+    }
+
+    .quick-badges {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .info-chip {
+      background: linear-gradient(145deg, #fff8fa, #ffeef3);
+      border: 1px solid rgba(184, 41, 76, 0.16);
+      border-radius: 18px;
+      padding: 13px 12px;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .info-chip:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(123, 17, 44, 0.08);
+    }
+    .info-chip .label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--crimson-rose);
+      font-weight: 600;
+    }
+    .info-chip .val {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--velvet-red);
+      margin-top: 2px;
+    }
+
+    .primary-action {
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--velvet-red), var(--crimson-rose));
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(123, 17, 44, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .primary-action:active {
+      transform: scale(0.98);
+    }
+    .secondary-action {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(184, 41, 76, 0.28);
+      background: rgba(255, 244, 248, 0.9);
+      color: var(--velvet-red);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .secondary-action:hover {
+      background: #ffe5ee;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--velvet-red);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .section-caption {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* =====================================================================
+       EVENT DETAILS, DECEMBER CALENDAR & COUNTDOWN TIMER
+       ===================================================================== */
+    .detail-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .detail-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: #fff9fb;
+      border: 1px solid rgba(184, 41, 76, 0.14);
+    }
+    .detail-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ffe3ec, #ffd0df);
+      color: var(--velvet-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .detail-meta small {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--crimson-rose);
+      font-weight: 600;
+    }
+    .detail-meta strong {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--velvet-red-deep);
+      display: block;
+    }
+    .detail-meta span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .calendar-box {
+      margin-top: 18px;
+      padding: 18px 14px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #fff7f9, #fffdfd);
+      border: 1px solid rgba(184, 41, 76, 0.18);
+    }
+    .cal-month {
+      font-family: var(--font-script);
+      font-size: 2.1rem;
+      color: var(--velvet-red);
+      text-align: center;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+    .cal-dow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--crimson-rose);
+      padding-bottom: 4px;
+    }
+    .cal-day {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .cal-day.is-25 {
+      background: linear-gradient(135deg, var(--velvet-red), var(--crimson-rose));
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(184, 41, 76, 0.36);
+      animation: pulseHeart 2s ease-in-out infinite;
+    }
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .countdown-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .cd-box {
+      background: #fff3f6;
+      border: 1px solid rgba(184, 41, 76, 0.18);
+      border-radius: 16px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .cd-num {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--velvet-red);
+      line-height: 1.1;
+    }
+    .cd-lbl {
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* =====================================================================
+       PASTEL RAINBOW DRESS CODE SWATCHES
+       ===================================================================== */
+    .pastel-swatches {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .swatch-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 10px;
+      border: 1px solid rgba(184, 41, 76, 0.14);
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .swatch-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(123, 17, 44, 0.08);
+    }
+    .swatch-orb {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      margin: 0 auto 8px;
+      box-shadow: inset 0 -4px 10px rgba(0, 0, 0, 0.08), 0 6px 14px rgba(0, 0, 0, 0.06);
+      border: 2px solid #fff;
+    }
+    .swatch-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-ink);
+    }
+    .swatch-hex {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+    .dress-tip {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #fff5f8;
+      border-left: 3px solid var(--crimson-rose);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       HEERIYE VINYL PLAYER & EQUALIZER
+       ===================================================================== */
+    .vinyl-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 0 6px;
+    }
+    .vinyl-disc {
+      width: 166px;
+      height: 166px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #fff8fa 0 21%, #7b112c 22% 24%, #1f070e 25% 42%, #3a0d1b 43% 44%, #1f070e 45% 63%, #3a0d1b 64% 65%, #1f070e 66% 85%, #4a1021 86% 87%, #19050b 88% 100%);
+      box-shadow: 0 18px 36px rgba(82, 9, 28, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: spinVinyl 7s linear infinite;
+      animation-play-state: paused;
+    }
+    .vinyl-disc.spinning {
+      animation-play-state: running;
+    }
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-center {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffd6e3, #f29bb8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-script);
+      font-size: 1.35rem;
+      color: var(--velvet-red-deep);
+      border: 2px solid #fff;
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 5px;
+      height: 28px;
+      margin: 14px 0 6px;
+    }
+    .eq-bar {
+      width: 5px;
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--crimson-rose), var(--blush-pink));
+      transition: height 0.2s ease;
+    }
+    .playing .eq-bar {
+      animation: eqBounce 0.75s ease-in-out infinite alternate;
+    }
+    .playing .eq-bar:nth-child(2) { animation-delay: 0.12s; }
+    .playing .eq-bar:nth-child(3) { animation-delay: 0.24s; }
+    .playing .eq-bar:nth-child(4) { animation-delay: 0.36s; }
+    .playing .eq-bar:nth-child(5) { animation-delay: 0.18s; }
+    .playing .eq-bar:nth-child(6) { animation-delay: 0.3s; }
+    @keyframes eqBounce {
+      0% { height: 6px; }
+      100% { height: 26px; }
+    }
+
+    .song-title-big {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--velvet-red);
+      text-align: center;
+    }
+    .song-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .link-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .ext-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: #fff5f8;
+      border: 1px solid rgba(184, 41, 76, 0.22);
+      color: var(--velvet-red);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .ext-link:hover {
+      background: #ffe3ec;
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================================
+       MINIMALIST RSVP FORM (NAME & AGREE/ATTENDANCE ONLY)
+       ===================================================================== */
+    .field-group {
+      margin-bottom: 16px;
+    }
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--velvet-red);
+      margin-bottom: 7px;
+      letter-spacing: 0.03em;
+    }
+    .text-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(184, 41, 76, 0.24);
+      background: #fff;
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      color: var(--text-ink);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .text-input:focus {
+      border-color: var(--crimson-rose);
+      box-shadow: 0 0 0 4px rgba(184, 41, 76, 0.1);
+    }
+
+    .agree-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .agree-option {
+      border: 1.5px solid rgba(184, 41, 76, 0.22);
+      background: #fff9fb;
+      border-radius: 18px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .agree-option.selected {
+      background: linear-gradient(135deg, #ffe2eb, #ffd1e0);
+      border-color: var(--velvet-red);
+      color: var(--velvet-red-deep);
+      box-shadow: 0 8px 20px rgba(184, 41, 76, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .rsvp-confirmation {
+      display: none;
+      margin-top: 16px;
+      padding: 18px 16px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #fff2f6, #ffe3ec);
+      border: 1px solid rgba(184, 41, 76, 0.26);
+      text-align: center;
+      animation: pageEnter 0.45s ease forwards;
+    }
+    .rsvp-confirmation.show {
+      display: block;
+    }
+    .rsvp-confirmation h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      color: var(--velvet-red);
+      margin-bottom: 4px;
+    }
+
+    /* =====================================================================
+       BOTTOM NAVIGATION & TOAST
+       ===================================================================== */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      width: min(490px, calc(100vw - 24px));
+      background: rgba(255, 250, 252, 0.92);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(184, 41, 76, 0.2);
+      border-radius: 24px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      box-shadow: 0 14px 36px rgba(82, 9, 28, 0.16);
+      z-index: 30;
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      border-radius: 18px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.24s ease;
+    }
+    .nav-item .nav-ico {
+      font-size: 1.05rem;
+      line-height: 1.1;
+    }
+    .nav-item .nav-txt {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .nav-item.active {
+      background: linear-gradient(135deg, var(--velvet-red), var(--crimson-rose));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(123, 17, 44, 0.26);
+      transform: translateY(-2px);
+    }
+
+    .toast-msg {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: var(--velvet-red-deep);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 60;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+    }
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <canvas id="petal-canvas"></canvas>
+  <div id="toast" class="toast-msg"></div>
+
+  <!-- Wax-seal envelope opening intro -->
+  <section id="envelope-intro" aria-label="Invitation Envelope">
+    <div class="envelope-wrap" id="envelopeBox" onclick="openInvitation()">
+      <div class="envelope-back"></div>
+      <div class="envelope-card-preview">
+        <span style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:#b8294c;font-weight:600;">Bridal Shower</span>
+        <span style="font-family:var(--font-script);font-size:2.2rem;color:#7b112c;">Malika</span>
+      </div>
+      <div class="envelope-pocket"></div>
+      <div class="envelope-bottom"></div>
+      <div class="envelope-flap"></div>
+      <div class="wax-seal">M</div>
+    </div>
+    <div class="intro-cta">
+      <div class="intro-kicker">You Are Cordially Invited</div>
+      <div class="intro-title">Malika's Bridal Shower</div>
+      <button class="open-btn" type="button" onclick="openInvitation()">Tap to Open ✨</button>
+    </div>
+  </section>
+
+  <main id="app-shell">
+    <!-- Persistent top header with Heeriye melody toggle -->
+    <header class="top-bar">
+      <span class="brand-mini">Malika's Shower</span>
+      <button class="mini-music-pill" id="topMusicBtn" type="button" onclick="toggleHeeriye()">
+        <span id="topMusicIcon">♪</span>
+        <span id="topMusicLabel">Play Heeriye</span>
+      </button>
+    </header>
+
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="page-view active">
+      <div class="luxury-card">
+        <div class="eyebrow">A Romantic Afternoon Celebration</div>
+        <h1 class="hero-script">Malika</h1>
+        <div class="hero-sub">Bridal Shower</div>
+
+        <div class="rose-divider">♥ ✦ ♥</div>
+
+        <p class="hero-quote">
+          "Soft petals, warm laughter, and sweet moments as Malika steps into her forever."
+        </p>
+
+        <div class="quick-badges">
+          <div class="info-chip">
+            <div class="label">Date</div>
+            <div class="val">25 December</div>
+          </div>
+          <div class="info-chip">
+            <div class="label">Time</div>
+            <div class="val">1:00 PM – 5:00 PM</div>
+          </div>
+          <div class="info-chip">
+            <div class="label">Venue</div>
+            <div class="val">Smokey Terrace</div>
+          </div>
+          <div class="info-chip">
+            <div class="label">Dress Code</div>
+            <div class="val">Pastels</div>
+          </div>
+        </div>
+
+        <button class="primary-action" type="button" onclick="switchPage('rsvp')">
+          RSVP Now — Name &amp; Agree ♥
+        </button>
+        <button class="secondary-action" type="button" onclick="switchPage('event')">
+          View Date, Countdown &amp; Terrace Details →
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: EVENT, DECEMBER CALENDAR & COUNTDOWN -->
+    <section id="page-event" class="page-view">
+      <div class="luxury-card">
+        <h2 class="section-heading">The Celebration</h2>
+        <p class="section-caption">Join us on the terrace for an afternoon of romance &amp; joy</p>
+
+        <div class="detail-stack">
+          <div class="detail-row">
+            <div class="detail-icon">🗓️</div>
+            <div class="detail-meta">
+              <small>Date</small>
+              <strong>25 December</strong>
+              <span>Marked in velvet rose on our calendar</span>
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <div class="detail-icon">🕰️</div>
+            <div class="detail-meta">
+              <small>Time</small>
+              <strong>1:00 PM – 5:00 PM</strong>
+              <span>Afternoon sunlit &amp; golden-hour terrace gathering</span>
+            </div>
+          </div>
+
+          <div class="detail-row">
+            <div class="detail-icon">🥂</div>
+            <div class="detail-meta">
+              <small>Venue</small>
+              <strong>Smokey Terrace</strong>
+              <span>Romantic terrace celebration</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="calendar-box">
+          <div class="cal-month">December</div>
+          <div class="cal-grid" id="decCalendar"></div>
+        </div>
+
+        <div class="countdown-strip" id="countdownStrip">
+          <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">Days</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">Hours</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">Mins</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">Secs</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: PASTELS DRESS CODE -->
+    <section id="page-dress" class="page-view">
+      <div class="luxury-card">
+        <h2 class="section-heading">Pastel Dress Code</h2>
+        <p class="section-caption">Soft pastel tones to complement our red, blush &amp; ivory romance</p>
+
+        <div class="pastel-swatches">
+          <div class="swatch-card" onclick="showToast('Pastel Buttercream (#FAEDCB)')">
+            <div class="swatch-orb" style="background:#FAEDCB;"></div>
+            <div class="swatch-name">Buttercream</div>
+            <div class="swatch-hex">#FAEDCB</div>
+          </div>
+          <div class="swatch-card" onclick="showToast('Soft Mint (#C9E4DE)')">
+            <div class="swatch-orb" style="background:#C9E4DE;"></div>
+            <div class="swatch-name">Soft Mint</div>
+            <div class="swatch-hex">#C9E4DE</div>
+          </div>
+          <div class="swatch-card" onclick="showToast('Sky Pastel (#C6DEF1)')">
+            <div class="swatch-orb" style="background:#C6DEF1;"></div>
+            <div class="swatch-name">Sky Pastel</div>
+            <div class="swatch-hex">#C6DEF1</div>
+          </div>
+          <div class="swatch-card" onclick="showToast('Lavender Mist (#DBCDE0)')">
+            <div class="swatch-orb" style="background:#DBCDE0;"></div>
+            <div class="swatch-name">Lavender Mist</div>
+            <div class="swatch-hex">#DBCDE0</div>
+          </div>
+          <div class="swatch-card" onclick="showToast('Petal Pink (#F2C6DE)')">
+            <div class="swatch-orb" style="background:#F2C6DE;"></div>
+            <div class="swatch-name">Petal Pink</div>
+            <div class="swatch-hex">#F2C6DE</div>
+          </div>
+          <div class="swatch-card" onclick="showToast('Warm Peach (#F7D9C4)')">
+            <div class="swatch-orb" style="background:#F7D9C4;"></div>
+            <div class="swatch-name">Warm Peach</div>
+            <div class="swatch-hex">#F7D9C4</div>
+          </div>
+        </div>
+
+        <div class="dress-tip">
+          <strong>Style Note:</strong> Wear your favorite pastel shade — breezy fabrics, soft florals, or chic afternoon outfits are ideal for <strong>Smokey Terrace</strong> from 1:00 PM to 5:00 PM.
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: HEERIYE VINYL MELODY PLAYER -->
+    <section id="page-music" class="page-view">
+      <div class="luxury-card" id="musicCard">
+        <h2 class="section-heading">Soundtrack of the Day</h2>
+        <p class="section-caption">Romantic melody playing for Malika's celebration</p>
+
+        <div class="vinyl-stage">
+          <div class="vinyl-disc" id="vinylDisc">
+            <div class="vinyl-center">Heeriye</div>
+          </div>
+
+          <div class="eq-bars" aria-hidden="true">
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+          </div>
+
+          <div class="song-title-big">Heeriye</div>
+          <div class="song-subtitle">Built-in Romantic Chime Melody + Streaming Links</div>
+
+          <button class="primary-action" id="bigMusicBtn" type="button" onclick="toggleHeeriye()">
+            ▶ Play Heeriye Melody
+          </button>
+
+          <div class="link-row">
+            <a class="ext-link" href="https://www.youtube.com/results?search_query=Heeriye+song" target="_blank" rel="noopener">
+              ▶ YouTube
+            </a>
+            <a class="ext-link" href="https://open.spotify.com/search/Heeriye" target="_blank" rel="noopener">
+              ♫ Spotify
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: RSVP FORM (NAME & AGREE/ATTENDANCE ONLY) -->
+    <section id="page-rsvp" class="page-view">
+      <div class="luxury-card">
+        <h2 class="section-heading">RSVP</h2>
+        <p class="section-caption">25 December · 1:00 PM – 5:00 PM · Smokey Terrace</p>
+
+        <form id="rsvpForm" onsubmit="submitRsvp(event)">
+          <div class="field-group">
+            <label class="field-label" for="guestName">Your Name</label>
+            <input
+              id="guestName"
+              class="text-input"
+              type="text"
+              placeholder="Enter your name"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Will You Join Us?</span>
+            <div class="agree-options">
+              <button
+                type="button"
+                class="agree-option selected"
+                id="optYes"
+                onclick="selectAgree('Yes, I Agree')"
+              >
+                ✓ Yes, I Agree
+              </button>
+              <button
+                type="button"
+                class="agree-option"
+                id="optNo"
+                onclick="selectAgree('Unable to Attend')"
+              >
+                ♡ Sending Love
+              </button>
+            </div>
+          </div>
+
+          <button class="primary-action" type="submit">
+            Confirm RSVP ✨
+          </button>
+        </form>
+
+        <div class="rsvp-confirmation" id="rsvpResult">
+          <h3 id="confirmTitle">Thank You!</h3>
+          <p id="confirmText" style="font-size:0.9rem;color:#5c2434;"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5-page floating navigation bar -->
+  <nav class="bottom-nav" aria-label="Invitation Pages">
+    <button class="nav-item active" data-page="home" onclick="switchPage('home')">
+      <span class="nav-ico">🌹</span>
+      <span class="nav-txt">Home</span>
+    </button>
+    <button class="nav-item" data-page="event" onclick="switchPage('event')">
+      <span class="nav-ico">🗓️</span>
+      <span class="nav-txt">Event</span>
+    </button>
+    <button class="nav-item" data-page="dress" onclick="switchPage('dress')">
+      <span class="nav-ico">🎀</span>
+      <span class="nav-txt">Pastels</span>
+    </button>
+    <button class="nav-item" data-page="music" onclick="switchPage('music')">
+      <span class="nav-ico">🎵</span>
+      <span class="nav-txt">Heeriye</span>
+    </button>
+    <button class="nav-item" data-page="rsvp" onclick="switchPage('rsvp')">
+      <span class="nav-ico">💌</span>
+      <span class="nav-txt">RSVP</span>
+    </button>
+  </nav>
+
+  <script>
+    // Toast notification helper
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // Open wax-seal envelope with celebratory petal burst
+    function openInvitation() {
+      const box = document.getElementById('envelopeBox');
+      const intro = document.getElementById('envelope-intro');
+      box.classList.add('is-opening');
+      burstPetals(28);
+      setTimeout(() => {
+        intro.classList.add('opened');
+      }, 520);
+    }
+
+    // Switch active page view and bottom navigation state
+    function switchPage(pageId) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+      const navBtn = document.querySelector('.nav-item[data-page="' + pageId + '"]');
+      if (navBtn) navBtn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Build December calendar highlighting the 25th
+    (function buildCalendar() {
+      const grid = document.getElementById('decCalendar');
+      const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+      days.forEach(d => {
+        const el = document.createElement('div');
+        el.className = 'cal-dow';
+        el.textContent = d;
+        grid.appendChild(el);
+      });
+      const blank = document.createElement('div');
+      grid.appendChild(blank);
+      for (let d = 1; d <= 31; d++) {
+        const cell = document.createElement('div');
+        cell.className = 'cal-day' + (d === 25 ? ' is-25' : '');
+        cell.textContent = d;
+        grid.appendChild(cell);
+      }
+    })();
+
+    // Live countdown to December 25 at 1:00 PM
+    function updateCountdown() {
+      const now = new Date();
+      let year = now.getFullYear();
+      let eventDate = new Date(year, 11, 25, 13, 0, 0);
+      if (eventDate < now) {
+        eventDate = new Date(year + 1, 11, 25, 13, 0, 0);
+      }
+      const diff = Math.max(0, eventDate - now);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Web Audio API romantic chime melody loop for Heeriye
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+    let stepIdx = 0;
+
+    const heeriyeNotes = [
+      587.33, 659.25, 783.99, 659.25, 587.33, 493.88,
+      587.33, 783.99, 880.00, 783.99, 659.25, 587.33,
+      440.00, 587.33, 659.25, 783.99, 659.25, 587.33
+    ];
+
+    function playTone(freq, duration = 0.42) {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.075, audioCtx.currentTime + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration + 0.02);
+    }
+
+    function toggleHeeriye() {
+      isPlaying = !isPlaying;
+      const topBtn = document.getElementById('topMusicBtn');
+      const topIcon = document.getElementById('topMusicIcon');
+      const topLbl = document.getElementById('topMusicLabel');
+      const bigBtn = document.getElementById('bigMusicBtn');
+      const vinyl = document.getElementById('vinylDisc');
+      const card = document.getElementById('musicCard');
+
+      if (isPlaying) {
+        topBtn.classList.add('playing');
+        topIcon.textContent = '❚❚';
+        topLbl.textContent = 'Heeriye Playing';
+        bigBtn.textContent = '❚❚ Pause Heeriye Melody';
+        vinyl.classList.add('spinning');
+        card.classList.add('playing');
+        showToast('Playing Heeriye melody ♪');
+
+        playTone(heeriyeNotes[stepIdx % heeriyeNotes.length]);
+        stepIdx++;
+        melodyTimer = setInterval(() => {
+          playTone(heeriyeNotes[stepIdx % heeriyeNotes.length]);
+          stepIdx++;
+        }, 460);
+      } else {
+        topBtn.classList.remove('playing');
+        topIcon.textContent = '♪';
+        topLbl.textContent = 'Play Heeriye';
+        bigBtn.textContent = '▶ Play Heeriye Melody';
+        vinyl.classList.remove('spinning');
+        card.classList.remove('playing');
+        clearInterval(melodyTimer);
+      }
+    }
+
+    // Minimalist RSVP form state & submission handler
+    let selectedChoice = 'Yes, I Agree';
+    function selectAgree(val) {
+      selectedChoice = val;
+      document.getElementById('optYes').classList.toggle('selected', val === 'Yes, I Agree');
+      document.getElementById('optNo').classList.toggle('selected', val !== 'Yes, I Agree');
+    }
+
+    function submitRsvp(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById('guestName').value.trim();
+      if (!nameVal) return;
+
+      const box = document.getElementById('rsvpResult');
+      const title = document.getElementById('confirmTitle');
+      const text = document.getElementById('confirmText');
+
+      title.textContent = `Thank You, ${nameVal}! ♥`;
+      text.textContent =
+        selectedChoice === 'Yes, I Agree'
+          ? `We've recorded "${selectedChoice}" for Malika's Bridal Shower on 25 December (1:00 PM – 5:00 PM) at Smokey Terrace.`
+          : `Thank you for your sweet note — "${selectedChoice}" for Malika's Bridal Shower.`;
+
+      box.classList.add('show');
+      burstPetals(36);
+      showToast('RSVP recorded ✨');
+    }
+
+    // Falling rose petals & celebratory petal burst canvas animation
+    const canvas = document.getElementById('petal-canvas');
+    const ctx = canvas.getContext('2d');
+    let petals = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const petalColors = ['#ffd4e2', '#f7a8c4', '#b8294c', '#fff0f5', '#f2c6de'];
+
+    function createPetal(burst = false) {
+      return {
+        x: Math.random() * canvas.width,
+        y: burst ? canvas.height * (0.35 + Math.random() * 0.4) : -20 - Math.random() * 200,
+        r: 5 + Math.random() * 6,
+        vy: burst ? -(2.5 + Math.random() * 4) : 0.7 + Math.random() * 1.3,
+        vx: (Math.random() - 0.5) * 1.4,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.05,
+        color: petalColors[Math.floor(Math.random() * petalColors.length)],
+        burst
+      };
+    }
+
+    for (let i = 0; i < 22; i++) {
+      const p = createPetal(false);
+      p.y = Math.random() * canvas.height;
+      petals.push(p);
+    }
+
+    function burstPetals(count) {
+      for (let i = 0; i < count; i++) {
+        petals.push(createPetal(true));
+      }
+    }
+
+    function animatePetals() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = petals.length - 1; i >= 0; i--) {
+        const p = petals[i];
+        p.x += p.vx + Math.sin(p.angle) * 0.45;
+        p.y += p.vy;
+        p.angle += p.spin;
+        if (p.burst) {
+          p.vy += 0.14;
+          if (p.y > canvas.height + 30) {
+            petals.splice(i, 1);
+            continue;
+          }
+        } else if (p.y > canvas.height + 25) {
+          petals[i] = createPetal(false);
+          continue;
+        }
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r, p.r * 0.62, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(animatePetals);
+    }
+    animatePetals();
+  </script>
+</body>
+</html>
